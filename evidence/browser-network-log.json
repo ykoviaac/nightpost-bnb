@@ -1,0 +1,250 @@
+{
+  "generatedAt": "2026-12-26T20:35:37.877Z",
+  "chromePath": "/usr/bin/google-chrome",
+  "appUrl": "http://127.0.0.1:4179",
+  "liveNymSession": {
+    "connectedBadgeText": "Nym Tunnel Connected (10162 ms)",
+    "verifiedInBrowserFlows": [
+      "Nym mix-fetch WASM tunnel setup",
+      "BSC Testnet Private Watcher Multicall3 poll over Nym",
+      "opBNB Testnet (chainId 0x15eb) watch over Nym",
+      "BNB MegaFuel pm_isSponsorable over Nym"
+    ],
+    "totalHttpRequests": 16,
+    "totalWebSockets": 0,
+    "uniqueHostsContactedDirectly": [
+      "127.0.0.1:4179",
+      "validator.nymtech.net"
+    ],
+    "directProtectedRpcLeaks": 0,
+    "verdict": "PASS_ZERO_RPC_LEAKS",
+    "webSockets": [],
+    "httpRequests": [
+      {
+        "timestamp": "2026-12-26T20:34:35.663Z",
+        "method": "GET",
+        "url": "http://127.0.0.1:4179/",
+        "host": "127.0.0.1:4179",
+        "type": "Document",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:34:35.672Z",
+        "method": "GET",
+        "url": "http://127.0.0.1:4179/assets/index-o1psGFTu.js",
+        "host": "127.0.0.1:4179",
+        "type": "Script",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:34:35.672Z",
+        "method": "GET",
+        "url": "http://127.0.0.1:4179/assets/react-DHz4kLit.js",
+        "host": "127.0.0.1:4179",
+        "type": "Script",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:34:35.672Z",
+        "method": "GET",
+        "url": "http://127.0.0.1:4179/assets/viem-B_lWExUU.js",
+        "host": "127.0.0.1:4179",
+        "type": "Script",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:34:35.672Z",
+        "method": "GET",
+        "url": "http://127.0.0.1:4179/assets/index-DdjP0634.css",
+        "host": "127.0.0.1:4179",
+        "type": "Stylesheet",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:34:35.793Z",
+        "method": "GET",
+        "url": "http://127.0.0.1:4179/favicon.ico",
+        "host": "127.0.0.1:4179",
+        "type": "Other",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:34:36.255Z",
+        "method": "GET",
+        "url": "http://127.0.0.1:4179/assets/dist-CB8n-KAJ.js",
+        "host": "127.0.0.1:4179",
+        "type": "Script",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:34:36.255Z",
+        "method": "GET",
+        "url": "http://127.0.0.1:4179/assets/index-Co18OewX.js",
+        "host": "127.0.0.1:4179",
+        "type": "Script",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:34:36.913Z",
+        "method": "GET",
+        "url": "blob:http://127.0.0.1:4179/542f2c6f-c63c-4a75-b5e1-d684c3efb214",
+        "host": "",
+        "type": "Script",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:34:37.207Z",
+        "method": "OPTIONS",
+        "url": "https://validator.nymtech.net/api/v2/unstable/nym-nodes/skimmed/entry-gateways?page=0&output=bincode",
+        "host": "validator.nymtech.net",
+        "type": "Other",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:34:39.415Z",
+        "method": "OPTIONS",
+        "url": "https://validator.nymtech.net/api/v1/epoch/key-rotation-info",
+        "host": "validator.nymtech.net",
+        "type": "Other",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:34:39.873Z",
+        "method": "OPTIONS",
+        "url": "https://validator.nymtech.net/api/v1/nym-nodes/rewarded-set",
+        "host": "validator.nymtech.net",
+        "type": "Other",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:34:39.873Z",
+        "method": "OPTIONS",
+        "url": "https://validator.nymtech.net/api/v2/unstable/nym-nodes/skimmed/mixnodes/active?page=0",
+        "host": "validator.nymtech.net",
+        "type": "Other",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:34:39.874Z",
+        "method": "OPTIONS",
+        "url": "https://validator.nymtech.net/api/v2/unstable/nym-nodes/skimmed/entry-gateways?page=0",
+        "host": "validator.nymtech.net",
+        "type": "Other",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:34:41.761Z",
+        "method": "OPTIONS",
+        "url": "https://validator.nymtech.net/api/v2/nym-nodes/described?page=0",
+        "host": "validator.nymtech.net",
+        "type": "Other",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:34:44.103Z",
+        "method": "OPTIONS",
+        "url": "https://validator.nymtech.net/api/v2/unstable/nym-nodes/skimmed?page=0&output=bincode",
+        "host": "validator.nymtech.net",
+        "type": "Other",
+        "isProtectedRpcHost": false
+      }
+    ]
+  },
+  "gatewayBlockedDisconnectTest": {
+    "blockedPatterns": [
+      "**/*nymtech.net/**",
+      "**/*:9001/**"
+    ],
+    "observedUiState": "Tunnel Down (Fail-Closed Active)",
+    "totalHttpRequests": 10,
+    "totalWebSockets": 0,
+    "uniqueHostsContactedDirectly": [
+      "127.0.0.1:4179",
+      "validator.nymtech.net"
+    ],
+    "directProtectedRpcFallbackLeaks": 0,
+    "verdict": "PASS_FAIL_CLOSED_VERIFIED",
+    "httpRequests": [
+      {
+        "timestamp": "2026-12-26T20:35:33.419Z",
+        "method": "GET",
+        "url": "http://127.0.0.1:4179/",
+        "host": "127.0.0.1:4179",
+        "type": "Document",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:35:33.433Z",
+        "method": "GET",
+        "url": "http://127.0.0.1:4179/assets/index-o1psGFTu.js",
+        "host": "127.0.0.1:4179",
+        "type": "Script",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:35:33.433Z",
+        "method": "GET",
+        "url": "http://127.0.0.1:4179/assets/react-DHz4kLit.js",
+        "host": "127.0.0.1:4179",
+        "type": "Script",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:35:33.433Z",
+        "method": "GET",
+        "url": "http://127.0.0.1:4179/assets/viem-B_lWExUU.js",
+        "host": "127.0.0.1:4179",
+        "type": "Script",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:35:33.433Z",
+        "method": "GET",
+        "url": "http://127.0.0.1:4179/assets/index-DdjP0634.css",
+        "host": "127.0.0.1:4179",
+        "type": "Stylesheet",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:35:34.001Z",
+        "method": "GET",
+        "url": "http://127.0.0.1:4179/assets/dist-CB8n-KAJ.js",
+        "host": "127.0.0.1:4179",
+        "type": "Script",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:35:34.001Z",
+        "method": "GET",
+        "url": "http://127.0.0.1:4179/assets/index-Co18OewX.js",
+        "host": "127.0.0.1:4179",
+        "type": "Script",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:35:34.667Z",
+        "method": "GET",
+        "url": "blob:http://127.0.0.1:4179/6710b858-45e2-4294-84cb-12c4b529218d",
+        "host": "",
+        "type": "Script",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:35:34.959Z",
+        "method": "OPTIONS",
+        "url": "https://validator.nymtech.net/api/v2/unstable/nym-nodes/skimmed/entry-gateways?page=0&output=bincode",
+        "host": "validator.nymtech.net",
+        "type": "Other",
+        "isProtectedRpcHost": false
+      },
+      {
+        "timestamp": "2026-12-26T20:35:35.367Z",
+        "method": "OPTIONS",
+        "url": "https://validator.nymtech.net/api/v2/unstable/nym-nodes/skimmed/entry-gateways?page=0&output=bincode",
+        "host": "validator.nymtech.net",
+        "type": "Other",
+        "isProtectedRpcHost": false
+      }
+    ]
+  }
+}

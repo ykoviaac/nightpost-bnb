@@ -134,3 +134,24 @@ npm test              # 22 unit & integration tests (Vitest)
 npm run build         # TypeScript strict check + Vite production bundle
 npm run verify:live   # Real @nymproject/mix-fetch -> live /api/witness + BSC Testnet proof
 ```
+
+## Committed Live Verification Evidence & Full BNB/Nym Stack
+
+Every claim in Nightpost is backed by reproducible scripts and committed live evidence in `evidence/`:
+
+| Proof Artifact | Generator Script | What It Proves Live |
+|---|---|---|
+| [`evidence/ROUTING-REPORT.md`](evidence/ROUTING-REPORT.md) & [`routing-report.json`](evidence/routing-report.json) | `npm run report:routing` | All 4 mandatory Nym routing-report items: outbound flow ledger, Direct vs Mixnet IP via Witness (`exit_ipr: true`) + `ipify`, fail-closed + `@nymproject/mix-dns` + `@nymproject/mix-websocket`, and Direct vs Mixnet Cold/Warm latency across 5 live flows (BSC Testnet `eth_blockNumber`, `eth_getBalance`, Multicall3 `eth_call`, opBNB Testnet `eth_blockNumber`, and BNB MegaFuel `pm_isSponsorable`). Automated daily via [`.github/workflows/routing-report.yml`](.github/workflows/routing-report.yml). |
+| [`evidence/socket-leak-proof.json`](evidence/socket-leak-proof.json) | `npm run audit:sockets` | Outside Node `net.client.socket` diagnostics-channel audit: **0 direct RPC sockets** in Guard-ON mixnet mode across BSC + opBNB + MegaFuel, paired with a Guard-OFF clearnet control run that proves the monitor catches direct RPC TCP sockets (**1 caught**). |
+| [`evidence/browser-network-log.json`](evidence/browser-network-log.json) | `npm run audit:browser` | Outside headless Chromium CDP network log of a live Nightpost session (tunnel connect, Private Watcher BSC poll, opBNB watch, MegaFuel probe) proving **0 direct browser RPC requests**, plus a real gateway-blocked disconnect test (`validator.nymtech.net` & `:9001` blocked) proving **0 clearnet fallback requests**. |
+| [`evidence/onchain-proof.json`](evidence/onchain-proof.json) | `npm run proof:onchain` | End-to-end BSC Testnet tBNB payment loop over `@nymproject/mix-fetch` (signing with `viem`, broadcasting via `eth_sendRawTransaction` over Nym, confirming on an isolated watcher operator over Nym, and capturing a Witness receipt). Uses a gitignored `.env.testnet` burner key — never commits secrets or fabricates hashes. |
+
+### Signed Witness Receipts (Ed25519 / HMAC-SHA256)
+- `/api/witness` supports **Ed25519** signed receipts when `WITNESS_ED25519_PRIVATE_KEY_PEM` (or `WITNESS_ED25519_PRIVATE_KEY_DER_B64`) is configured in Netlify, publishes its SPKI public key on `GET /api/witness?mode=pubkey`, and ships a pure WebCrypto verifier in `src/lib/witnessVerify.ts`.
+- Supports BSC Testnet, opBNB Testnet (`?target=opbnb-publicnode`, `?target=opbnb-bnb`), and BNB MegaFuel (`?target=megafuel-testnet`).
+
+### Verified BSC Testnet payment over Nym
+
+- Funding (clearnet, deployer → Nightpost burner `0x310064eFa490FcFb8e52CD059D759e9d51A04263`, 0.02 tBNB, block 150792127, status success): [0xf558ae473616a8daf197d283be76c02d494189cc53f187727efb012ff3241210](https://testnet.bscscan.com/tx/0xf558ae473616a8daf197d283be76c02d494189cc53f187727efb012ff3241210)
+- Nightpost payment broadcast with `eth_sendRawTransaction` over `@nymproject/mix-fetch` 3.1.2, then confirmed by reading the receipt over Nym from `data-seed-prebsc-1-s1.bnbchain.org` (block 150792308, status `0x1`, 0.0005 tBNB, self-transfer from the burner to itself): [0x2418f95440c9f637a3c1cb0da83c7bba2ab9c1b14f70edb498854a49e060f5b3](https://testnet.bscscan.com/tx/0x2418f95440c9f637a3c1cb0da83c7bba2ab9c1b14f70edb498854a49e060f5b3)
+- Witness receipt for that confirmation, observed over Nym: IP `185.100.86.113`, registered Nym exit `true` (nodeId 2901, FI), receipt hash `cfac9edc02c9c1451bfa02ff937215efdee038900d50d6a117848eb71ee52369`. Details: [`evidence/onchain-proof.json`](evidence/onchain-proof.json).

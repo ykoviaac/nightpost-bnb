@@ -1,0 +1,32 @@
+name: Daily Nym Routing & Leak Audit
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  live-routing-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install dependencies
+        run: npm ci
+      - name: Run 4-part live Nym routing report
+        run: node scripts/routing-report.mjs
+      - name: Run Node net.client.socket leak check (guard-on vs guard-off)
+        run: node scripts/socket-leak-check.mjs
+      - name: Upload live evidence artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightpost-live-routing-evidence
+          path: |
+            evidence/ROUTING-REPORT.md
+            evidence/routing-report.json
+            evidence/socket-leak-proof.json
+          retention-days: 30

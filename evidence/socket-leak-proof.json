@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-12-26T20:28:51.136Z",
+  "nodeVersion": "v24.24.0",
+  "channel": "net.client.socket",
+  "tunnelSetupMs": 7764,
+  "protectedRpcHosts": [
+    "bsc-testnet-rpc.publicnode.com",
+    "opbnb-testnet-rpc.publicnode.com",
+    "bsc-megafuel-testnet.nodereal.io",
+    "bsc-testnet.drpc.org",
+    "97.rpc.thirdweb.com",
+    "data-seed-prebsc-1-s1.bnbchain.org"
+  ],
+  "guardOnMixnetPhase": {
+    "rpcCallsExecuted": 4,
+    "rpcResults": [
+      {
+        "name": "BSC eth_blockNumber",
+        "url": "https://bsc-testnet-rpc.publicnode.com",
+        "status": 200,
+        "result": "0x8fce22c"
+      },
+      {
+        "name": "BSC eth_chainId",
+        "url": "https://bsc-testnet-rpc.publicnode.com",
+        "status": 200,
+        "result": "0x61"
+      },
+      {
+        "name": "opBNB eth_blockNumber",
+        "url": "https://opbnb-testnet-rpc.publicnode.com",
+        "status": 200,
+        "result": "0xe300e2b"
+      },
+      {
+        "name": "MegaFuel pm_isSponsorable",
+        "url": "https://bsc-megafuel-testnet.nodereal.io",
+        "status": 200,
+        "result": {
+          "sponsorable": false
+        }
+      }
+    ],
+    "totalSocketsOpened": 0,
+    "directRpcLeaksDetected": 0,
+    "leakedSockets": [],
+    "verdict": "PASS_ZERO_LEAKS"
+  },
+  "guardOffControlPhase": {
+    "controlRpcUrl": "https://bsc-testnet-rpc.publicnode.com",
+    "controlHttpStatus": 200,
+    "totalSocketsOpened": 1,
+    "directRpcSocketsCaught": 1,
+    "caughtSockets": [
+      {
+        "phase": "guard-off-clearnet-control",
+        "timestamp": "2026-12-26T20:28:50.790Z",
+        "remoteAddress": "198.18.128.40",
+        "remotePort": 443,
+        "servername": null
+      }
+    ],
+    "verdict": "PASS_DETECTOR_VERIFIED"
+  },
+  "bootstrapSocketsCount": 5,
+  "allObservedSockets": [
+    {
+      "phase": "nym-bootstrap",
+      "timestamp": "2026-12-26T20:28:18.566Z",
+      "remoteAddress": "198.18.128.36",
+      "remotePort": 443,
+      "servername": null
+    },
+    {
+      "phase": "nym-bootstrap",
+      "timestamp": "2026-12-26T20:28:19.788Z",
+      "remoteAddress": "198.18.128.121",
+      "remotePort": 9001,
+      "servername": null
+    },
+    {
+      "phase": "nym-bootstrap",
+      "timestamp": "2026-12-26T20:28:21.009Z",
+      "remoteAddress": "198.18.128.36",
+      "remotePort": 443,
+      "servername": null
+    },
+    {
+      "phase": "nym-bootstrap",
+      "timestamp": "2026-12-26T20:28:21.010Z",
+      "remoteAddress": "198.18.128.36",
+      "remotePort": 443,
+      "servername": null
+    },
+    {
+      "phase": "nym-bootstrap",
+      "timestamp": "2026-12-26T20:28:22.028Z",
+      "remoteAddress": "198.18.128.121",
+      "remotePort": 9001,
+      "servername": null
+    },
+    {
+      "phase": "guard-off-clearnet-control",
+      "timestamp": "2026-12-26T20:28:50.790Z",
+      "remoteAddress": "198.18.128.40",
+      "remotePort": 443,
+      "servername": null
+    }
+  ]
+}

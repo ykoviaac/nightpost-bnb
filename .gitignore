@@ -1,0 +1,14 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Local Netlify folder
+.netlify/
+
+# Demo video is hosted on Netlify (public/demo.mp4 is not committed to keep git light)
+public/demo.mp4
+
+# Env & logs
+.env
+.env.*
+*.log

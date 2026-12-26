@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nightpost — Narrated Demo Video</title>
+    <meta name="description" content="Narrated demo of Nightpost: private BNB Chain receiving desk over the live Nym mixnet, with per-wallet RPC operator isolation and server-side Witness RPC proof." />
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #080c14; color: #e6edf7; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      main { max-width: 1120px; margin: 0 auto; padding: 28px 18px 48px; }
+      header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+      h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+      p.sub { margin: 4px 0 0; color: #93a4bf; font-size: 0.92rem; }
+      a { color: #38bdf8; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .player { background: #0f1623; border: 1px solid #22304a; border-radius: 14px; padding: 12px; }
+      video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; }
+      .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .links a { padding: 8px 13px; border: 1px solid #22304a; border-radius: 9px; background: #151e30; color: #e6edf7; font-size: 0.88rem; font-weight: 600; }
+      .chapters { margin-top: 22px; background: #0f1623; border: 1px solid #22304a; border-radius: 14px; padding: 14px 18px; }
+      .chapters h2 { margin: 0 0 8px; font-size: 1rem; }
+      ol { margin: 0; padding-left: 20px; color: #cbd5e1; font-size: 0.9rem; line-height: 1.8; }
+      .note { margin-top: 16px; color: #93a4bf; font-size: 0.82rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Nightpost — Narrated Demo</h1>
+          <p class="sub">Private BNB Chain receiving desk over the live Nym mixnet · 2:10 · 1280×720</p>
+        </div>
+        <a href="/">← Back to the live app</a>
+      </header>
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/demo-poster.png">
+          <source src="/demo.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video. <a href="/demo.mp4">Download demo.mp4</a>.
+        </video>
+      </div>
+      <div class="links">
+        <a href="/">Live App</a>
+        <a href="/api/witness?mode=echo">Witness RPC (/api/witness)</a>
+        <a href="/demo.mp4">Direct MP4</a>
+        <a href="https://github.com/ykoviaac/nightpost-bnb">GitHub Repo</a>
+      </div>
+      <section class="chapters">
+        <h2>Chapters</h2>
+        <ol>
+          <li>0:00 — The problem: RPC-side IP leaks and wallet correlation for BNB Chain receivers</li>
+          <li>0:22 — Payment request link + QR, signed BSC Testnet broadcast through the live Nym mixnet</li>
+          <li>0:42 — Fail-closed mixnet watcher and 3-wallet per-operator isolation (PublicNode · dRPC · thirdweb)</li>
+          <li>1:05 — Server-side Witness RPC: arriving exit IP checked against Nym's exit directory (exit_ipr: true)</li>
+          <li>1:28 — Live 4-part routing report: setup, cold, warm latency, IP comparison, bypass drill</li>
+          <li>1:50 — Honest threat model, 22/22 tests, and live links</li>
+        </ol>
+      </section>
+      <p class="note">All screenshots in this video were captured from the live app at nightpost-bnb.netlify.app during real Nym mixnet sessions on Dec 24, 2026. Network-layer privacy only; on-chain BSC Testnet data remains public.</p>
+    </main>
+  </body>
+</html>

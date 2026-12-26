@@ -79,7 +79,7 @@ export function extractHost(url: string): string {
 export function isProtectedRpcHost(url: string): boolean {
   const host = extractHost(url);
   if (RPC_BLOCKED_HOSTS.has(host)) return true;
-  return host.includes("bnbchain.org") || host.includes("publicnode.com") || host.includes("drpc.org") || host.includes("zan.top") || host.includes("thirdweb.com");
+  return host.includes("bnbchain.org") || host.includes("publicnode.com") || host.includes("drpc.org") || host.includes("zan.top") || host.includes("thirdweb.com") || host.includes("nodereal.io");
 }
 
 export function recordFlowEntry(entry: Omit<FlowLedgerEntry, "id" | "timestamp">): FlowLedgerEntry {

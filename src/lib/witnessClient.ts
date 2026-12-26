@@ -38,6 +38,10 @@ export interface WitnessReceipt {
   timestamp: string;
   receiptHash: string;
   signatureType: string;
+  signingStatus?: string;
+  signature?: string | null;
+  publicKeyPem?: string | null;
+  publicKeyRawHex?: string | null;
 }
 
 export interface LiveWitnessProofResult {

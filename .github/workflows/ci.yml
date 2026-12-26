@@ -22,10 +22,13 @@ jobs:
         run: npm run build
       - name: Secret & private-key audit
         run: |
-          # Allow the ERC-20 Transfer topic and the padded public burn address used in tests.
-          if grep -rnE "(^|[^0-9a-fA-Fx])(0x)?[0-9a-fA-F]{64}([^0-9a-fA-F]|$)" --exclude-dir=node_modules --exclude-dir=dist --exclude=package-lock.json . \
-            | grep -v "ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef" \
-            | grep -v "000000000000000000000000000000000000000000000000000000000000dead"; then
-            echo "ERROR: possible 32-byte private key or secret found"; exit 1
+          if grep -rnE "(^|[^0-9a-fA-Fx])(0x)?[0-9a-fA-F]{64}([^0-9a-fA-F]|$)" \
+            --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=evidence --exclude-dir=.git --exclude=package-lock.json . \
+            | grep -vE "ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef|000000000000000000000000000000000000000000000000000000000000dead|f558ae473616a8daf197d283be76c02d494189cc53f187727efb012ff3241210|2418f95440c9f637a3c1cb0da83c7bba2ab9c1b14f70edb498854a49e060f5b3|cfac9edc02c9c1451bfa02ff937215efdee038900d50d6a117848eb71ee52369"; then
+            echo "ERROR: possible 32-byte private key or secret found in source"; exit 1
+          fi
+          if grep -rnE "BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|PRIVATE_KEY\s*=\s*['\"]?(0x)?[0-9a-fA-F]{64}" \
+            --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.git .; then
+            echo "ERROR: private key material found"; exit 1
           fi
           echo "Secret audit passed."

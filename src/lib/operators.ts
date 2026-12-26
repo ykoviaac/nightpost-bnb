@@ -195,3 +195,64 @@ export function assignOperatorsToWallets(
     caveat,
   };
 }
+
+
+export const OPBNB_TESTNET_CHAIN_ID = 5611;
+export const OPBNB_TESTNET_CHAIN_ID_HEX = "0x15eb" as const;
+export const OPBNBSCAN_TESTNET_BASE = "https://testnet.opbnbscan.com";
+
+export interface AuxiliaryBnbEndpoint {
+  id: string;
+  name: string;
+  network: "opBNB Testnet" | "BSC Testnet MegaFuel" | "BSC Testnet WSS";
+  legalEntity: string;
+  url: string;
+  host: string;
+  chainIdHex: string;
+  notes: string;
+}
+
+export const VERIFIED_OPBNB_TESTNET_OPERATORS: readonly AuxiliaryBnbEndpoint[] = [
+  {
+    id: "opbnb-publicnode",
+    name: "opBNB Testnet (PublicNode)",
+    network: "opBNB Testnet",
+    legalEntity: "Allnodes Inc.",
+    url: "https://opbnb-testnet-rpc.publicnode.com",
+    host: "opbnb-testnet-rpc.publicnode.com",
+    chainIdHex: "0x15eb",
+    notes: "Independent opBNB L2 testnet RPC (chainId 5611) verified live over Nym mix-fetch.",
+  },
+  {
+    id: "opbnb-bnb",
+    name: "opBNB Testnet (BNB Chain)",
+    network: "opBNB Testnet",
+    legalEntity: "BNB Chain Foundation",
+    url: "https://opbnb-testnet-rpc.bnbchain.org",
+    host: "opbnb-testnet-rpc.bnbchain.org",
+    chainIdHex: "0x15eb",
+    notes: "Official BNB Chain opBNB testnet RPC (chainId 5611).",
+  },
+] as const;
+
+export const MEGAFUEL_TESTNET_ENDPOINT: AuxiliaryBnbEndpoint = {
+  id: "megafuel-testnet",
+  name: "MegaFuel Paymaster (NodeReal)",
+  network: "BSC Testnet MegaFuel",
+  legalEntity: "NodeReal",
+  url: "https://bsc-megafuel-testnet.nodereal.io",
+  host: "bsc-megafuel-testnet.nodereal.io",
+  chainIdHex: "0x61",
+  notes: "BNB Chain MegaFuel gas-sponsorship paymaster RPC supporting pm_isSponsorable over Nym.",
+};
+
+export const BSC_TESTNET_WSS_ENDPOINT: AuxiliaryBnbEndpoint = {
+  id: "publicnode-wss",
+  name: "PublicNode BSC Testnet WSS",
+  network: "BSC Testnet WSS",
+  legalEntity: "Allnodes Inc.",
+  url: "wss://bsc-testnet-rpc.publicnode.com",
+  host: "bsc-testnet-rpc.publicnode.com",
+  chainIdHex: "0x61",
+  notes: "WebSocket JSON-RPC endpoint for @nymproject/mix-websocket over the Nym mixnet.",
+};

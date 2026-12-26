@@ -1,0 +1,578 @@
+{
+  "schemaVersion": "2.0.0",
+  "project": "Nightpost",
+  "generatedAt": "2026-12-26T20:27:21.716Z",
+  "siteUrl": "https://nightpost-bnb.netlify.app",
+  "tunnelSetupMs": 6996,
+  "ipComparison": {
+    "witnessDirectIp": "2a09:bac5:bd79:1032::19d:184",
+    "witnessMixnetIp": "128.127.180.150",
+    "witnessIpChanged": true,
+    "isRegisteredNymExit": true,
+    "nymExitNode": {
+      "nodeId": 2765,
+      "identityKey": "6Rg6qQmaGwF4gRtc52B5FL4tUBgwUwFBAUY5TVBcMoSP",
+      "hostname": "stake-04.turquoiselab.io",
+      "location": "CA",
+      "buildVersion": "1.46.0",
+      "exitIpr": true,
+      "exitNr": true,
+      "entry": true
+    },
+    "witnessReceiptHash": "e08808e1352b8fc3354f5e2a9d4903250365b8759986854b05c79bed5570793a",
+    "witnessSignatureType": "sha256-witness-digest",
+    "ipifyDirectIp": "104.28.228.251",
+    "ipifyMixnetIp": "128.127.180.150",
+    "ipifyIpChanged": true
+  },
+  "bypassAndTransports": {
+    "failClosedPreTunnelVerified": true,
+    "mixDnsProof": {
+      "ok": true,
+      "hostname": "bsc-testnet-rpc.publicnode.com",
+      "resolvedIp": "104.20.24.117",
+      "latencyMs": 8027
+    },
+    "mixWebSocketProof": {
+      "ok": true,
+      "url": "wss://bsc-testnet-rpc.publicnode.com",
+      "blockNumberHex": "0x8fce1cd",
+      "blockNumber": 150790605,
+      "latencyMs": 2830
+    },
+    "socketLeakProofFile": "evidence/socket-leak-proof.json",
+    "browserNetworkLogFile": "evidence/browser-network-log.json"
+  },
+  "latencyFlows": [
+    {
+      "flow": "BSC Testnet eth_blockNumber",
+      "endpoint": "https://bsc-testnet-rpc.publicnode.com",
+      "directSamplesMs": [
+        61,
+        40,
+        25
+      ],
+      "directMedianMs": 40,
+      "mixnetColdMs": 2477,
+      "mixnetWarmSamplesMs": [
+        868,
+        727,
+        444
+      ],
+      "mixnetWarmMedianMs": 727,
+      "overheadMs": 687,
+      "mixnetSuccessRate": "4/4",
+      "sampleResult": "0x8fce1d3"
+    },
+    {
+      "flow": "BSC Testnet eth_getBalance (watch address)",
+      "endpoint": "https://bsc-testnet-rpc.publicnode.com",
+      "directSamplesMs": [
+        56,
+        19,
+        31
+      ],
+      "directMedianMs": 31,
+      "mixnetColdMs": 428,
+      "mixnetWarmSamplesMs": [
+        458,
+        644,
+        713
+      ],
+      "mixnetWarmMedianMs": 644,
+      "overheadMs": 613,
+      "mixnetSuccessRate": "4/4",
+      "sampleResult": "0xc0bf2eedd32ddb4c3ea"
+    },
+    {
+      "flow": "BSC Testnet eth_call (Multicall3 getBlockNumber)",
+      "endpoint": "https://bsc-testnet-rpc.publicnode.com",
+      "directSamplesMs": [
+        24,
+        39,
+        23
+      ],
+      "directMedianMs": 24,
+      "mixnetColdMs": 753,
+      "mixnetWarmSamplesMs": [
+        804,
+        708,
+        569
+      ],
+      "mixnetWarmMedianMs": 708,
+      "overheadMs": 684,
+      "mixnetSuccessRate": "4/4",
+      "sampleResult": "0x0000000000000000000000000000000000000000000000000000000008fce1de"
+    },
+    {
+      "flow": "opBNB Testnet eth_blockNumber (chainId 5611)",
+      "endpoint": "https://opbnb-testnet-rpc.publicnode.com",
+      "directSamplesMs": [
+        64,
+        87,
+        56
+      ],
+      "directMedianMs": 64,
+      "mixnetColdMs": 4857,
+      "mixnetWarmSamplesMs": [
+        673,
+        641,
+        743
+      ],
+      "mixnetWarmMedianMs": 673,
+      "overheadMs": 609,
+      "mixnetSuccessRate": "4/4",
+      "sampleResult": "0xe300d9a"
+    },
+    {
+      "flow": "BNB MegaFuel pm_isSponsorable (Paymaster)",
+      "endpoint": "https://bsc-megafuel-testnet.nodereal.io",
+      "directSamplesMs": [
+        892,
+        227,
+        225
+      ],
+      "directMedianMs": 227,
+      "mixnetColdMs": 6046,
+      "mixnetWarmSamplesMs": [
+        1015,
+        1117,
+        859
+      ],
+      "mixnetWarmMedianMs": 1015,
+      "overheadMs": 788,
+      "mixnetSuccessRate": "4/4",
+      "sampleResult": {
+        "sponsorable": false
+      }
+    }
+  ],
+  "flowSummary": {
+    "totalRecordedFlows": 42,
+    "mixnetFlows": 24,
+    "clearnetBootstrapFlows": 1,
+    "clearnetBaselineFlows": 17
+  },
+  "flowLedger": [
+    {
+      "timestamp": "2026-12-26T20:27:23.373Z",
+      "route": "clearnet-baseline",
+      "host": "nightpost-bnb.netlify.app",
+      "method": "GET:witness_echo",
+      "purpose": "Direct IP baseline for comparison against Nym exit IP",
+      "durationMs": 1656,
+      "status": 200,
+      "justification": "Required clearnet baseline to prove source IP changes under Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:23.432Z",
+      "route": "clearnet-baseline",
+      "host": "api.ipify.org",
+      "method": "GET:ipify",
+      "purpose": "Independent clearnet IP echo baseline",
+      "durationMs": 59,
+      "status": 200,
+      "justification": "Required clearnet baseline to cross-check Witness observed IP."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:30.429Z",
+      "route": "clearnet-bootstrap",
+      "host": "validator.nymtech.net",
+      "method": "BOOTSTRAP:WSS",
+      "purpose": "Nym mixnet topology fetch + entry gateway WebSocket bootstrap",
+      "durationMs": 6996,
+      "status": 200,
+      "justification": "Mandatory Nym client bootstrap; entry gateway sees client IP but never sees destination RPC hostnames or payloads."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:35.421Z",
+      "route": "mixnet",
+      "host": "nightpost-bnb.netlify.app",
+      "method": "POST:eth_blockNumber",
+      "purpose": "Mixnet Witness RPC proof (BSC Testnet eth_blockNumber + server-side exit_ipr check)",
+      "durationMs": 4992,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:40.132Z",
+      "route": "mixnet",
+      "host": "api.ipify.org",
+      "method": "GET:ipify",
+      "purpose": "Independent mixnet IP echo",
+      "durationMs": 4711,
+      "status": 200,
+      "justification": "Routed through Nym mixnet to cross-verify Witness observed exit IP."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:48.160Z",
+      "route": "mixnet",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "DNS/DoH",
+      "purpose": "@nymproject/mix-dns hostname resolution -> 104.20.24.117",
+      "durationMs": 8027,
+      "status": 200,
+      "justification": "Prevents local ISP DNS leaks for RPC hostnames."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:50.990Z",
+      "route": "mixnet",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "WSS:eth_blockNumber",
+      "purpose": "Live BSC Testnet WebSocket RPC over @nymproject/mix-websocket",
+      "durationMs": 2830,
+      "status": 200,
+      "justification": "WSS JSON-RPC channel routed through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:51.051Z",
+      "route": "clearnet-baseline",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_blockNumber",
+      "purpose": "Direct baseline #1: BSC Testnet eth_blockNumber",
+      "durationMs": 61,
+      "status": 200,
+      "justification": "Explicit clearnet baseline measurement for direct-vs-mixnet latency comparison."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:51.091Z",
+      "route": "clearnet-baseline",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_blockNumber",
+      "purpose": "Direct baseline #2: BSC Testnet eth_blockNumber",
+      "durationMs": 40,
+      "status": 200,
+      "justification": "Explicit clearnet baseline measurement for direct-vs-mixnet latency comparison."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:51.116Z",
+      "route": "clearnet-baseline",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_blockNumber",
+      "purpose": "Direct baseline #3: BSC Testnet eth_blockNumber",
+      "durationMs": 25,
+      "status": 200,
+      "justification": "Explicit clearnet baseline measurement for direct-vs-mixnet latency comparison."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:53.593Z",
+      "route": "mixnet",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_blockNumber",
+      "purpose": "Mixnet cold: BSC Testnet eth_blockNumber",
+      "durationMs": 2477,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:54.462Z",
+      "route": "mixnet",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_blockNumber",
+      "purpose": "Mixnet warm #1: BSC Testnet eth_blockNumber",
+      "durationMs": 868,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:55.188Z",
+      "route": "mixnet",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_blockNumber",
+      "purpose": "Mixnet warm #2: BSC Testnet eth_blockNumber",
+      "durationMs": 727,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:55.632Z",
+      "route": "mixnet",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_blockNumber",
+      "purpose": "Mixnet warm #3: BSC Testnet eth_blockNumber",
+      "durationMs": 444,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:55.689Z",
+      "route": "clearnet-baseline",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_getBalance",
+      "purpose": "Direct baseline #1: BSC Testnet eth_getBalance (watch address)",
+      "durationMs": 56,
+      "status": 200,
+      "justification": "Explicit clearnet baseline measurement for direct-vs-mixnet latency comparison."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:55.708Z",
+      "route": "clearnet-baseline",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_getBalance",
+      "purpose": "Direct baseline #2: BSC Testnet eth_getBalance (watch address)",
+      "durationMs": 19,
+      "status": 200,
+      "justification": "Explicit clearnet baseline measurement for direct-vs-mixnet latency comparison."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:55.739Z",
+      "route": "clearnet-baseline",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_getBalance",
+      "purpose": "Direct baseline #3: BSC Testnet eth_getBalance (watch address)",
+      "durationMs": 31,
+      "status": 200,
+      "justification": "Explicit clearnet baseline measurement for direct-vs-mixnet latency comparison."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:56.167Z",
+      "route": "mixnet",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_getBalance",
+      "purpose": "Mixnet cold: BSC Testnet eth_getBalance (watch address)",
+      "durationMs": 428,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:56.624Z",
+      "route": "mixnet",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_getBalance",
+      "purpose": "Mixnet warm #1: BSC Testnet eth_getBalance (watch address)",
+      "durationMs": 458,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:57.268Z",
+      "route": "mixnet",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_getBalance",
+      "purpose": "Mixnet warm #2: BSC Testnet eth_getBalance (watch address)",
+      "durationMs": 644,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:57.981Z",
+      "route": "mixnet",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_getBalance",
+      "purpose": "Mixnet warm #3: BSC Testnet eth_getBalance (watch address)",
+      "durationMs": 713,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:58.005Z",
+      "route": "clearnet-baseline",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_call",
+      "purpose": "Direct baseline #1: BSC Testnet eth_call (Multicall3 getBlockNumber)",
+      "durationMs": 24,
+      "status": 200,
+      "justification": "Explicit clearnet baseline measurement for direct-vs-mixnet latency comparison."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:58.044Z",
+      "route": "clearnet-baseline",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_call",
+      "purpose": "Direct baseline #2: BSC Testnet eth_call (Multicall3 getBlockNumber)",
+      "durationMs": 39,
+      "status": 200,
+      "justification": "Explicit clearnet baseline measurement for direct-vs-mixnet latency comparison."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:58.066Z",
+      "route": "clearnet-baseline",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_call",
+      "purpose": "Direct baseline #3: BSC Testnet eth_call (Multicall3 getBlockNumber)",
+      "durationMs": 23,
+      "status": 200,
+      "justification": "Explicit clearnet baseline measurement for direct-vs-mixnet latency comparison."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:58.819Z",
+      "route": "mixnet",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_call",
+      "purpose": "Mixnet cold: BSC Testnet eth_call (Multicall3 getBlockNumber)",
+      "durationMs": 753,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:27:59.623Z",
+      "route": "mixnet",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_call",
+      "purpose": "Mixnet warm #1: BSC Testnet eth_call (Multicall3 getBlockNumber)",
+      "durationMs": 804,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:28:00.331Z",
+      "route": "mixnet",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_call",
+      "purpose": "Mixnet warm #2: BSC Testnet eth_call (Multicall3 getBlockNumber)",
+      "durationMs": 708,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:28:00.900Z",
+      "route": "mixnet",
+      "host": "bsc-testnet-rpc.publicnode.com",
+      "method": "POST:eth_call",
+      "purpose": "Mixnet warm #3: BSC Testnet eth_call (Multicall3 getBlockNumber)",
+      "durationMs": 569,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:28:00.964Z",
+      "route": "clearnet-baseline",
+      "host": "opbnb-testnet-rpc.publicnode.com",
+      "method": "POST:eth_blockNumber",
+      "purpose": "Direct baseline #1: opBNB Testnet eth_blockNumber (chainId 5611)",
+      "durationMs": 64,
+      "status": 200,
+      "justification": "Explicit clearnet baseline measurement for direct-vs-mixnet latency comparison."
+    },
+    {
+      "timestamp": "2026-12-26T20:28:01.051Z",
+      "route": "clearnet-baseline",
+      "host": "opbnb-testnet-rpc.publicnode.com",
+      "method": "POST:eth_blockNumber",
+      "purpose": "Direct baseline #2: opBNB Testnet eth_blockNumber (chainId 5611)",
+      "durationMs": 87,
+      "status": 200,
+      "justification": "Explicit clearnet baseline measurement for direct-vs-mixnet latency comparison."
+    },
+    {
+      "timestamp": "2026-12-26T20:28:01.107Z",
+      "route": "clearnet-baseline",
+      "host": "opbnb-testnet-rpc.publicnode.com",
+      "method": "POST:eth_blockNumber",
+      "purpose": "Direct baseline #3: opBNB Testnet eth_blockNumber (chainId 5611)",
+      "durationMs": 56,
+      "status": 200,
+      "justification": "Explicit clearnet baseline measurement for direct-vs-mixnet latency comparison."
+    },
+    {
+      "timestamp": "2026-12-26T20:28:05.964Z",
+      "route": "mixnet",
+      "host": "opbnb-testnet-rpc.publicnode.com",
+      "method": "POST:eth_blockNumber",
+      "purpose": "Mixnet cold: opBNB Testnet eth_blockNumber (chainId 5611)",
+      "durationMs": 4857,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:28:06.637Z",
+      "route": "mixnet",
+      "host": "opbnb-testnet-rpc.publicnode.com",
+      "method": "POST:eth_blockNumber",
+      "purpose": "Mixnet warm #1: opBNB Testnet eth_blockNumber (chainId 5611)",
+      "durationMs": 673,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:28:07.278Z",
+      "route": "mixnet",
+      "host": "opbnb-testnet-rpc.publicnode.com",
+      "method": "POST:eth_blockNumber",
+      "purpose": "Mixnet warm #2: opBNB Testnet eth_blockNumber (chainId 5611)",
+      "durationMs": 641,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:28:08.021Z",
+      "route": "mixnet",
+      "host": "opbnb-testnet-rpc.publicnode.com",
+      "method": "POST:eth_blockNumber",
+      "purpose": "Mixnet warm #3: opBNB Testnet eth_blockNumber (chainId 5611)",
+      "durationMs": 743,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:28:08.913Z",
+      "route": "clearnet-baseline",
+      "host": "bsc-megafuel-testnet.nodereal.io",
+      "method": "POST:pm_isSponsorable",
+      "purpose": "Direct baseline #1: BNB MegaFuel pm_isSponsorable (Paymaster)",
+      "durationMs": 892,
+      "status": 200,
+      "justification": "Explicit clearnet baseline measurement for direct-vs-mixnet latency comparison."
+    },
+    {
+      "timestamp": "2026-12-26T20:28:09.141Z",
+      "route": "clearnet-baseline",
+      "host": "bsc-megafuel-testnet.nodereal.io",
+      "method": "POST:pm_isSponsorable",
+      "purpose": "Direct baseline #2: BNB MegaFuel pm_isSponsorable (Paymaster)",
+      "durationMs": 227,
+      "status": 200,
+      "justification": "Explicit clearnet baseline measurement for direct-vs-mixnet latency comparison."
+    },
+    {
+      "timestamp": "2026-12-26T20:28:09.366Z",
+      "route": "clearnet-baseline",
+      "host": "bsc-megafuel-testnet.nodereal.io",
+      "method": "POST:pm_isSponsorable",
+      "purpose": "Direct baseline #3: BNB MegaFuel pm_isSponsorable (Paymaster)",
+      "durationMs": 225,
+      "status": 200,
+      "justification": "Explicit clearnet baseline measurement for direct-vs-mixnet latency comparison."
+    },
+    {
+      "timestamp": "2026-12-26T20:28:15.412Z",
+      "route": "mixnet",
+      "host": "bsc-megafuel-testnet.nodereal.io",
+      "method": "POST:pm_isSponsorable",
+      "purpose": "Mixnet cold: BNB MegaFuel pm_isSponsorable (Paymaster)",
+      "durationMs": 6046,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:28:16.427Z",
+      "route": "mixnet",
+      "host": "bsc-megafuel-testnet.nodereal.io",
+      "method": "POST:pm_isSponsorable",
+      "purpose": "Mixnet warm #1: BNB MegaFuel pm_isSponsorable (Paymaster)",
+      "durationMs": 1015,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:28:17.545Z",
+      "route": "mixnet",
+      "host": "bsc-megafuel-testnet.nodereal.io",
+      "method": "POST:pm_isSponsorable",
+      "purpose": "Mixnet warm #2: BNB MegaFuel pm_isSponsorable (Paymaster)",
+      "durationMs": 1117,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    },
+    {
+      "timestamp": "2026-12-26T20:28:18.404Z",
+      "route": "mixnet",
+      "host": "bsc-megafuel-testnet.nodereal.io",
+      "method": "POST:pm_isSponsorable",
+      "purpose": "Mixnet warm #3: BNB MegaFuel pm_isSponsorable (Paymaster)",
+      "durationMs": 859,
+      "status": 200,
+      "justification": "Protected RPC call routed exclusively through Nym mixnet."
+    }
+  ]
+}

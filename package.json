@@ -11,10 +11,16 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "verify:live": "node scripts/verify-live.mjs"
+    "verify:live": "node scripts/verify-live.mjs",
+    "report:routing": "node scripts/routing-report.mjs",
+    "audit:sockets": "node scripts/socket-leak-check.mjs",
+    "audit:browser": "node scripts/browser-network-audit.mjs",
+    "proof:onchain": "node scripts/onchain-payment-proof.mjs"
   },
   "dependencies": {
+    "@nymproject/mix-dns": "^0.3.7",
     "@nymproject/mix-fetch": "3.1.2",
+    "@nymproject/mix-websocket": "^0.3.7",
     "lucide-react": "^0.511.0",
     "qrcode": "^1.5.4",
     "react": "^19.1.0",

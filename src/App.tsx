@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Shield, QrCode, Layers, Server, FileCheck2, EyeOff, PlugZap, Lock } from "lucide-react";
+import { Shield, QrCode, Layers, Server, FileCheck2, EyeOff, PlugZap, Lock, Radio } from "lucide-react";
 import {
   FlowLedgerEntry,
   TunnelStatus,
@@ -16,8 +16,9 @@ import { WatcherPanel } from "./components/WatcherPanel";
 import { WitnessPanel } from "./components/WitnessPanel";
 import { ReportPanel } from "./components/ReportPanel";
 import { ThreatModelPanel } from "./components/ThreatModelPanel";
+import { BnbStackPanel } from "./components/BnbStackPanel";
 
-type TabId = "request" | "watch" | "witness" | "report" | "threat";
+type TabId = "request" | "watch" | "stack" | "witness" | "report" | "threat";
 
 // Public BSC Testnet system/burn addresses for zero-config judge inspection (no personal addresses or keys)
 const DEFAULT_PUBLIC_DEMO_WALLETS: WatchedWallet[] = [
@@ -177,6 +178,12 @@ export function App() {
           <Layers size={15} /> Private Watcher &amp; Isolation ({wallets.length})
         </button>
         <button
+          className={`tab-btn ${activeTab === "stack" ? "active" : ""}`}
+          onClick={() => setActiveTab("stack")}
+        >
+          <Radio size={15} /> BNB Stack &amp; Nym
+        </button>
+        <button
           className={`tab-btn ${activeTab === "witness" ? "active" : ""}`}
           onClick={() => setActiveTab("witness")}
         >
@@ -226,6 +233,7 @@ export function App() {
             }}
           />
         )}
+        {activeTab === "stack" && <BnbStackPanel />}
         {activeTab === "threat" && <ThreatModelPanel />}
       </main>
 
